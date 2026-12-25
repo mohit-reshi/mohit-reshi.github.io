@@ -89,3 +89,11 @@ export function loadModelDoc(p: Project): ModelDoc | null {
   if (!existsSync(f)) return null;
   try { return JSON.parse(readFileSync(f, 'utf8')) as ModelDoc; } catch { return null; }
 }
+
+/** Measures and tables across projects. Reports that share one semantic model count that model once. */
+export function modelTotals(projects: Project[]): { measures: number; tables: number } {
+  const models = new Map<string, ModelDoc>();
+  for (const p of projects) { const doc = loadModelDoc(p); if (doc) models.set(p.data.model_doc!, doc); }
+  const docs = [...models.values()];
+  return { measures: docs.reduce((n, d) => n + d.stats.measures, 0), tables: docs.reduce((n, d) => n + d.stats.tables, 0) };
+}

@@ -10,7 +10,7 @@ const all = (await getProjects()).filter((p) => p.data.kind !== 'app');
 const tags = tagCounts(all);
 const groups = (['platform', 'skill', 'domain'] as const).map((g) => ({ g, label: TAG_GROUP_LABEL[g], tags: tags.filter((t) => t.group === g) })).filter((x) => x.tags.length);
 ---
-<Base title="Work" description="Power BI and Fabric projects: reports, paginated reports and pipelines, with case studies you can filter by skill, platform and domain." current="work">
+<Base title="Work" description="Power BI and Fabric projects: reports and pipelines, with case studies you can filter by skill, platform and domain." current="work">
   <Explorer />
   <div class="container" data-layout-view="classic">
     <header class="page-head">
@@ -30,6 +30,7 @@ const groups = (['platform', 'skill', 'domain'] as const).map((g) => ({ g, label
               </div>
             ))}
           </div>
+          <h2 class="sr-only">Projects</h2>
           <p class="filters__status" data-filter-status role="status" aria-live="polite"></p>
           <div class="grid stack" data-grid data-stack>{all.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}</div>
           <div class="empty" data-filter-empty hidden><strong>{emptyFilter.title}</strong><p>{emptyFilter.text}</p></div>

@@ -4,7 +4,7 @@ title: "Manufacturing Sales Analytics"
 kind: report
 group: portfolio
 client_label: null
-summary: "Manufacturing sales analytics on a medallion Lakehouse with a DirectLake model, 37 measures, bookmark navigation and Git dev/UAT/main."
+summary: "Manufacturing sales analytics on a medallion Lakehouse with a DirectLake model, 37 measures, bookmark navigation and Git version control."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, PySpark, DirectLake, DAX, Git]
@@ -57,7 +57,7 @@ The 20 bookmarks are a navigation open and closed pair for each of the seven pag
 ## Under the hood
 
 37 measures in 10 display folders. The time-intelligence set covers MTD, QTD, YTD, last year, year-over-year percentage and trailing twelve months, plus rolling-window customer segments (new, reactivated, lapsed, rolling active).
-Budget vs actuals reports variance in basis points. The metric selector is `SWITCH` over `SELECTEDVALUE`; the executive summary uses `VAR` blocks. The development flow uses Git with dev, UAT and main branches.
+Budget vs actuals reports variance in basis points. The metric selector is `SWITCH` over `SELECTEDVALUE`; the executive summary uses `VAR` blocks. The project is version controlled in Git.
 Pick a measure below to read its DAX.
 
 ## Outcome

@@ -45,5 +45,5 @@ button { font: inherit; color: inherit; }
 button.chip { cursor: pointer; min-height: 2.25rem; transition: border-color var(--dur-1), color var(--dur-1), background var(--dur-1); }
 button.chip:hover { border-color: var(--line-strong); color: var(--fg); }
 button.chip[aria-pressed='true'] { border-color: var(--accent-line); color: var(--fg); background: var(--accent-soft); }
-.chip small { color: var(--fg-faint); font-family: var(--font-mono); }
+.chip small { color: var(--fg-muted); font-family: var(--font-mono); }
 .no-motion .reveal { opacity: 1 !important; transform: none !important; }

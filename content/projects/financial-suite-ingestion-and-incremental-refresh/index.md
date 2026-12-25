@@ -35,7 +35,7 @@ SOURCES (synthetic)                      LOAD                              BRONZ
  receivables system (SQL)    PL_Ingest_AR_Bronze   3 Copy activities   ->  Brz_Regions  Brz_Customers  Brz_Invoices
  Excel and CSV files         DF_Ingest_Excel_Bronze (Dataflow Gen2)    ->  Brz_BalanceSheetData  Brz_CashFlowData
                                                                            Brz_ChannelRevenues  Brz_CompanyExpenses
- budget feed (REST)              ->  Brz_Budget
+ budget feed (REST)          ingest item not in the source folder       ->  Brz_Budget
  history 2019-2025           NB_Generate_Bronze_Historical (seed 42)
  2026 backfill, daily rows   NB_Bronze_Backfill_2026, NB_Bronze_Daily_Increment
 

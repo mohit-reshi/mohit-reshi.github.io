@@ -67,7 +67,9 @@
             "delayMs": 1200
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     },
     {
       "key": "portfolio-financial",
@@ -132,7 +134,9 @@
             "delayMs": 1200
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     },
     {
       "key": "service-governance-interactive",
@@ -196,7 +200,9 @@
             "delayMs": 1200
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     },
     {
       "key": "insurance-employer",
@@ -256,7 +262,9 @@
             "delayMs": 1200
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     },
     {
       "key": "insurance-member",
@@ -304,7 +312,9 @@
             "label": "Reset view"
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     },
     {
       "key": "insurance-producer",
@@ -347,7 +357,9 @@
             "label": "Reset view"
           }
         ]
-      }
+      },
+      "ownTheme": true,
+      "stageBackground": "#FFFFFF"
     }
   ]
 }

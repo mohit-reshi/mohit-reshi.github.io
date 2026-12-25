@@ -13,8 +13,7 @@ const kindLabel = { report: 'Report', paginated: 'Paginated', pipeline: 'Pipelin
 const groupLabel = { portfolio: 'Portfolio', enterprise: 'Enterprise' } as const;
 const groups = (['portfolio', 'enterprise'] as const).filter((g) => projects.some((p) => p.group === g));
 const tags = data.tags.filter((t) => projects.some((p) => p.tags.includes(t.key)));
-const sum = (k: 'measures' | 'tables') => projects.reduce((n, p) => n + p[k], 0);
-const measures = sum('measures'), tables = sum('tables');
+const { measures, tables } = data.totals;
 const live = projects.filter((p) => p.live).length;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 

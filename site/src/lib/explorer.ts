@@ -1,4 +1,4 @@
-import { getProjects, getMedia, loadModelDoc, tagCounts, type Project } from './projects';
+import { getProjects, getMedia, loadModelDoc, modelTotals, tagCounts, type Project } from './projects';
 import { splitChapters } from './markdown';
 import { siteConfig } from '../config';
 
@@ -20,6 +20,7 @@ export interface ExplorerCase {
 }
 export interface ExplorerData {
   projects: ExplorerProject[];
+  totals: { measures: number; tables: number };
   tags: Array<{ key: string; label: string; group: 'platform' | 'skill' | 'domain'; color: string; count: number }>;
   cases: Record<string, ExplorerCase>;
   site: { name: string; tagline: string; location: string; status: string };
@@ -51,7 +52,7 @@ export async function buildExplorerData(withBase: (s: string) => string): Promis
     };
   }
   return {
-    projects, tags: tagCounts(all), cases,
+    projects, totals: modelTotals(all), tags: tagCounts(all), cases,
     site: { name: siteConfig.name, tagline: siteConfig.headline, location: siteConfig.location, status: siteConfig.status.show ? siteConfig.status.text : '' },
   };
 }

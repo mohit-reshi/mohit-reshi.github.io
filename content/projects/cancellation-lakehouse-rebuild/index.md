@@ -166,7 +166,7 @@ Orphans are coalesced to an Unknown member (key -1), not filtered out. An inner 
 The last step came from a bug the test log records. 1,040 rows had a null exclusion flag, because their termination code was an orphan and the join failed. A filter written as `<> true` keeps nulls, and a filter written as `= false` drops all of them. Both look correct and neither raises an error. Coalescing the flag first makes the intent explicit.
 The silver-to-gold reconciliation is exact: 41,897 events removed by the exclusion filter, and an independent count of events on excluded codes also gives 41,897.
 
-One detail to verify in the gold fact query. The `termination_date_key` step builds year and month from the termination date but takes the day from the processed date.
+A known issue in the gold fact query: the `termination_date_key` step builds year and month from the termination date but takes the day from the processed date. The day should come from the termination date, because the inactive termination-date relationship joins on this key.
 
 ### The bug that every technical check passed
 

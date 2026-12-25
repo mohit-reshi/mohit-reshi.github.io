@@ -102,7 +102,8 @@ describe('Live Lab (mock mode)', () => {
 
   it('theme: host callback and setTheme update the root and the report theme', async () => {
     let push: (t: 'light' | 'dark') => void = () => {};
-    const h = mount({ onThemeRequest: (cb: any) => { push = cb; } }); await settle();
+    const themed = { reports: [{ key: 't', title: 'Themed', group: 'Test', kind: 'interactive' }] };
+    const h = mount({ config: themed, initialReport: 't', onThemeRequest: (cb: any) => { push = cb; } }); await settle();
     push('dark'); await settle();
     expect(host.querySelector('.ll-root')!.getAttribute('data-theme')).toBe('dark');
     expect(logText()).toMatch(/theme/);
@@ -129,15 +130,16 @@ describe('Live Lab (mock mode)', () => {
     expect(host.querySelector('.ll-embed svg')!.getAttribute('aria-label')).toContain('Financial Statement Suite');
   });
 
-  it('a report with its own theme keeps it and gets a dark stage; other reports get the Live Lab theme', async () => {
+  it('every published report keeps its own theme on a stage that matches its pages', async () => {
     const calls: Array<Record<string, unknown> | null> = [];
     class Spy extends MockAdapter { async setTheme(th: Record<string, unknown> | null) { calls.push(th); } }
     mount({ initialReport: 'portfolio-financial', adapterFactory: async () => new Spy() }); await settle();
     expect(calls.length).toBe(0);
     expect((host.querySelector('.ll-stage') as HTMLElement).style.background).not.toBe('');
     (host.querySelector('button[data-report=portfolio-manufacturing]') as HTMLButtonElement).click(); await settle();
-    expect(calls.length).toBe(1);
-    expect((host.querySelector('.ll-stage') as HTMLElement).style.background).toBe('');
+    expect(calls.length).toBe(0);
+    expect((host.querySelector('.ll-stage') as HTMLElement).style.background).toMatch(/255, 255, 255|#fff/i);
+    for (const r of config.reports as any[]) { expect(r.ownTheme, r.key).toBe(true); expect(r.stageBackground, r.key).toBeTruthy(); }
   });
 
   it('code tab lists the extracted snippets and copy works without clipboard permission', async () => {

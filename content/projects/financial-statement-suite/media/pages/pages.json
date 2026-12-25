@@ -38,10 +38,10 @@
   {
     "file": "05-financial-statement-suite.webp",
     "title": "Aged AR",
-    "caption": "Outstanding invoices grouped by age band with a customer filter and follow-up flag.",
+    "caption": "Invoices not yet due, grouped by days left, with a customer filter and follow-up flag.",
     "story": [
-      "Aged receivables is the page a collections team would live in.",
-      "Outstanding invoices are grouped into age bands, and a customer filter and a follow-up flag point to who needs a call."
+      "This page helps a collections team see what is coming due.",
+      "Issued invoices that are not yet due are grouped by days left, and a customer filter and a follow-up flag point to who needs a call."
     ]
   },
   {

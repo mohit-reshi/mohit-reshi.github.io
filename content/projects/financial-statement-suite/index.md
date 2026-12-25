@@ -49,17 +49,17 @@ Seven pages: a navigation page, the three statements, aged receivables, a revenu
 2. **P&L Statement** answers what revenue, costs and profit were for a selected year, line by line, with this year against last year and a waterfall.
 3. **Balance Sheet** answers what the company owned and owed at year end, with a ratios block beside the statement.
 4. **Cash Flow Statement** answers where cash came from and where it went, split into operating, investing and financing activities.
-5. **Aged AR** answers which invoices are open on a selected date and how long they have been overdue, by customer and by age band.
+5. **Aged AR** answers which issued invoices are not yet due on a selected date and how many days they have left, by customer and by day band.
 6. **Revenue Insights** answers how sales and profit vary by channel, territory, product and customer, with a rolling average and the previous highest sale.
 7. **Budget vs Actuals** answers how actual results compare with budget by account, with the variance and the variance percentage.
 
 ## Under the hood
 
 Measures switch behaviour per statement line: percentage rows show a percentage-point difference instead of a ratio. Year-over-year uses `SAMEPERIODLASTYEAR`; budget vs actual has a fixed-variance measure.
-Aged receivables are computed as of a selected date: an invoice is open if it was issued before that date and is due after it, and ageing bands (minimum and maximum days) live in a small band table that the measures filter against.
+Receivables are computed as of a selected date: an invoice counts if it was issued before that date and is due after it. Invoices already past their due date are not included, which is a limit of the current measure. The bands (minimum and maximum days) live in a small band table that the measures filter against.
 Territory row-level security uses three static roles that filter the Region dimension.
 Pick a measure below to read its DAX.
 
 ## Outcome
 
-Statement layouts can be changed by editing a template table rather than rebuilding visuals, receivables can be aged as of any date, and each territory sees only its own region.
+Statement layouts can be changed by editing a template table rather than rebuilding visuals, receivables that are not yet due can be banded as of any date, and each territory sees only its own region.

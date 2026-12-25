@@ -8,7 +8,7 @@ export const siteConfig = {
   name: 'Mohit Reshi',
   title: 'Mohit Reshi · Power BI & Fabric',
   headline: 'Embedded analytics you can explore and learn from',
-  description: 'Embedded Power BI and Microsoft Fabric projects you can explore live: row-level security, effective identity, DirectLake, DAX and paginated reports, with the code behind each one.',
+  description: 'Embedded Power BI and Microsoft Fabric projects you can explore live: row-level security, effective identity, DirectLake and DAX, with the code behind each one.',
   location: 'India',
   timeZone: 'Asia/Kolkata',
   /** Header status pill. Set `show: false` to hide it. */

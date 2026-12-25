@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Explorer from '../components/Explorer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { siteConfig } from '../config';
-import { getProjects, loadModelDoc } from '../lib/projects';
+import { getProjects, modelTotals } from '../lib/projects';
 import { withBase } from '../lib/url';
 import { personJsonLd } from '../lib/jsonld';
 import { emptyWork } from '../lib/microcopy';
@@ -12,12 +12,12 @@ const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured && p.data.kind !== 'app').slice(0, 6);
 const shown = featured.length ? featured : projects.filter((p) => p.data.kind !== 'app').slice(0, 3);
 const reports = projects.filter((p) => p.data.kind !== 'app');
-const measures = projects.reduce((n, p) => n + (loadModelDoc(p)?.stats.measures ?? 0), 0);
+const { measures } = modelTotals(projects);
 const bars = Array.from({ length: 22 }, (_, i) => ({ h: 22 + ((i * 37) % 61), d: `${-((i * 0.37) % 5).toFixed(2)}s` }));
 const stats = [
   reports.length ? { n: String(reports.length), l: 'reports & pipelines' } : null,
   measures ? { n: String(measures), l: 'DAX measures documented' } : null,
-  { n: 'RLS', l: 'effective identity, in production' },
+  { n: 'RLS', l: 'with effective identity' },
 ].filter(Boolean) as Array<{ n: string; l: string }>;
 ---
 <Base current="home" jsonLd={personJsonLd(Astro.site?.href ?? '')}>
@@ -30,7 +30,7 @@ const stats = [
     <div class="container hero__inner">
       <p class="eyebrow">{siteConfig.location} · Power BI & Microsoft Fabric</p>
       <h1 class="hero__title" data-hero-title>Real <em>embedded analytics</em> you can explore and learn from</h1>
-      <p class="hero__lede">Everything here is something I built. Open a project to see how it works, try the report live, and read the code behind each click.</p>
+      <p class="hero__lede">Everything here is something I built. Open a project to see how it works, try the report live, and read the code behind each click. All report data is synthetic.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href={withBase('work/')} data-cursor="link">See my work <span aria-hidden="true">→</span></a>
         <span class="hero__hint">or press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span>
