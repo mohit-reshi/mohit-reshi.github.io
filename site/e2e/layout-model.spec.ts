@@ -8,7 +8,7 @@ import { ratio } from '../../tools/validate/contrast.mjs';
 
 const MODEL = '/?layout=model';
 const stage = (page: Page) => page.locator('[data-model-stage]');
-const ready = async (page: Page) => { await expect(page.locator('[data-model-stage][data-ready]')).toBeVisible(); await expect(page.locator('.mc').first()).toBeVisible(); };
+const ready = async (page: Page) => { await expect(page.locator('[data-model-stage][data-ready]')).toBeVisible(); await expect(page.locator((page.viewportSize()?.width ?? 1280) < 760 ? '[data-mv-list]' : '.mc').first()).toBeVisible(); };
 async function explorer(page: Page) { return page.evaluate(() => JSON.parse(document.getElementById('explorer-data')!.textContent || '{}')); }
 const box = async (page: Page, sel: string) => (await page.locator(sel).first().boundingBox())!;
 
@@ -60,7 +60,7 @@ async function withProjects(page: Page, n: number) {
 test.describe('Model layout', () => {
   test.beforeEach(async ({ page }) => { await skipIntro(page); });
 
-  test('top switcher shows the stage, hides classic, and keeps the choice', async ({ page }) => {
+  test('footer switcher shows the stage, hides classic, and keeps the choice', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
     await expect(page.locator('[data-layout-view="classic"]')).toBeVisible();
@@ -170,6 +170,7 @@ test.describe('Model layout', () => {
 
   test('arrow keys pan, plus and minus zoom, slash focuses search', async ({ page }) => {
     await page.goto(MODEL); await ready(page);
+    await page.getByRole('button', { name: 'Fit', exact: true }).click(); await page.waitForTimeout(900);
     await page.locator('[data-mv-viewport]').focus();
     const t0 = await page.locator('.mv__world').evaluate((e) => (e as HTMLElement).style.transform);
     await page.keyboard.press('ArrowLeft');
@@ -187,6 +188,7 @@ test.describe('Model layout', () => {
 
   test('Ctrl and wheel zooms, drag pans, buttons zoom and fit, minimap shows the view', async ({ page }) => {
     await page.goto(MODEL); await ready(page);
+    await page.getByRole('button', { name: 'Fit', exact: true }).click(); await page.waitForTimeout(900);
     const vp = await box(page, '[data-mv-viewport]');
     const z0 = Number(await stage(page).getAttribute('data-zoom'));
     await page.mouse.move(vp.x + vp.width / 2, vp.y + vp.height / 2);
@@ -250,6 +252,17 @@ test.describe('Model layout', () => {
     // deterministic: a reload gives the very same positions
     await page.reload(); await ready(page); await page.waitForTimeout(600);
     expect(await geometry(page)).toEqual(g);
+  });
+
+  test('opens on the project tables at a readable size, and Fit shows everything', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(MODEL); await ready(page); await page.waitForTimeout(600);
+    const zoom = async () => Number(await stage(page).getAttribute('data-zoom'));
+    const start = await zoom(); expect(start).toBeGreaterThanOrEqual(0.6);
+    const vp = await box(page, '[data-mv-viewport]'); const f = (await page.locator('.mc[data-type="fact"]').first().boundingBox())!;
+    expect(f.x).toBeGreaterThanOrEqual(vp.x); expect(f.y).toBeGreaterThanOrEqual(vp.y); expect(f.x + f.width).toBeLessThanOrEqual(vp.x + vp.width);
+    await page.getByRole('button', { name: 'Fit', exact: true }).click(); await page.waitForTimeout(900);
+    expect(await zoom()).toBeLessThanOrEqual(start);
   });
 
   test('Fit shows the whole diagram readable at 1440x900', async ({ page }) => {
@@ -365,7 +378,8 @@ test.describe('Model layout', () => {
     await expect(page.locator('.mv__flow')).toContainText(`${portals.length} of ${d.projects.length}`);
     await expect(page.locator('[data-mv-live]')).toContainText('Employer role applied');
     await expect(page.locator('.mv-edge.is-filter').first()).toBeAttached();
-    // the card rows are a pointer shortcut for the same control
+    // the card rows are a pointer shortcut for the same control (the Live Lab table sits outside the opening view)
+    await page.getByRole('button', { name: 'Fit', exact: true }).click(); await page.waitForTimeout(900);
     await live.locator('.mc__persona', { hasText: 'Admin' }).click();
     await expect(page.locator('.mc[data-persona-out]')).toHaveCount(0);
     await expect(group.getByRole('button', { name: 'Admin' })).toHaveAttribute('aria-pressed', 'true');
@@ -427,6 +441,9 @@ test.describe('Model layout on a phone', () => {
       await page.waitForTimeout(300);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     }
+    // a phone opens with the readable list; the diagram is one tap away
+    await expect(page.locator('[data-mv-list]')).toBeVisible(); await expect(page.locator('[data-mv-stage]')).toBeHidden();
+    await page.getByRole('button', { name: 'Diagram view' }).click();
     const n = await page.locator('.mc').count();
     const toggle = page.locator('#mv-drawer-toggle');
     await expect(toggle).toBeVisible();

@@ -11,6 +11,7 @@ import type { ExplorerData } from '../lib/explorer';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const MAX_K = 2.6;
+const READABLE_K = 0.62; // below this the text in a table is too small to read
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const s = <K extends keyof SVGElementTagNameMap>(tag: K, cls?: string) => { const n = document.createElementNS(SVGNS, tag); if (cls) n.setAttribute('class', cls); return n; };
@@ -179,7 +180,24 @@ function mount(root: HTMLElement): Cleanup {
     g = { ...g, k: clamp(g.k, minK, MAX_K) };
     if (instant || motionOff()) { cam.x = g.x; cam.y = g.y; cam.k = g.k; goal = null; applyCam(); } else { goal = g; wake(); }
   }
-  function fit(instant = false) { updateMinK(); setGoal(fitCam(), instant); userMoved = false; }
+  /** The opening view: the project tables at a readable size, beside the thesis when they are readable there, else below it. */
+  function startCam(): Cam {
+    const all = fitCam(), facts = nodes.filter((n) => n.type === 'fact');
+    if (!facts.length || isMobile()) return all;
+    const b = bounds(facts), pad = 24;
+    const tw = thesis ? thesis.offsetLeft + thesis.offsetWidth : 0, th = thesis ? thesis.offsetTop - (viewport.parentElement?.offsetTop ?? 0) + thesis.offsetHeight : 0;
+    const areas = [{ x: tw + pad, y: pad }, { x: pad, y: th + pad }].map((a) => ({ ...a, w: Math.max(40, vw - a.x - pad), h: Math.max(40, vh - a.y - pad) }));
+    const scale = (a: Rect) => Math.min(a.w / b.w, a.h / b.h);
+    const area = scale(areas[0]) >= READABLE_K || scale(areas[0]) >= scale(areas[1]) ? areas[0] : areas[1];
+    const k = clamp(scale(area), READABLE_K, 1);
+    if (k <= all.k) return all;
+    // when the tables do not all fit at a readable size, start at the first one instead of the middle
+    const at = (from: number, room: number, start: number, size: number) => (size * k <= room ? from + (room - size * k) / 2 : from) - start * k;
+    return { k, x: at(area.x, area.w, b.x, b.w), y: at(area.y, area.h, b.y, b.h) };
+  }
+  let whole = false; // the visitor asked for the whole diagram with Fit
+  function fit(instant = false) { whole = true; updateMinK(); setGoal(fitCam(), instant); userMoved = false; }
+  function home(instant = false) { updateMinK(); setGoal(whole ? fitCam() : startCam(), instant); userMoved = false; }
   function zoomAt(cx: number, cy: number, k2: number, base: Cam = cam): Cam {
     const k = clamp(k2, minK, MAX_K);
     return { k, x: cx - ((cx - base.x) / base.k) * k, y: cy - ((cy - base.y) / base.k) * k };
@@ -470,7 +488,7 @@ function mount(root: HTMLElement): Cleanup {
     world.toggleAttribute('data-search', tokens.length > 0);
     if (count) count.textContent = tokens.length ? `${hits.length} of ${nodes.length}` : '';
     if (tokens.length && doFrame && hits.length) frame(bounds(hits), 1.05, 70);
-    else if (!tokens.length && doFrame && search && document.activeElement === search) fit();
+    else if (!tokens.length && doFrame && search && document.activeElement === search) home();
     renderDrawer();
   }
   if (search) {
@@ -569,11 +587,14 @@ function mount(root: HTMLElement): Cleanup {
 
   /* ---------------------------------------------------------------- list / diagram toggle */
   const lt = $<HTMLButtonElement>('[data-mv-list-toggle]', root);
+  function setMode(list: boolean) {
+    root.dataset.mode = list ? 'list' : 'diagram';
+    if (lt) { lt.setAttribute('aria-pressed', String(list)); lt.textContent = list ? 'Diagram view' : 'List view'; }
+  }
   if (lt) off.push(on(lt, 'click', () => {
     const list = root.dataset.mode !== 'list';
-    root.dataset.mode = list ? 'list' : 'diagram';
-    lt.setAttribute('aria-pressed', String(list)); lt.textContent = list ? 'Diagram view' : 'List view';
-    if (!list) { measure(); userMoved = false; relayoutIfNeeded(); fit(true); }
+    setMode(list);
+    if (!list) { measure(); userMoved = false; relayoutIfNeeded(); home(true); }
   }));
 
   /* ---------------------------------------------------------------- resize, theme, motion */
@@ -585,7 +606,7 @@ function mount(root: HTMLElement): Cleanup {
     measure(); syncTop();
     if (first || bucketOf() !== bucket) relayout();
     updateMinK();
-    if (!userMoved || first) fit(true); else { setGoal({ ...cam }, true); drawMiniView(); }
+    if (!userMoved || first) home(true); else { setGoal({ ...cam }, true); drawMiniView(); }
   });
   ro.observe(viewport);
   // Colours come from CSS custom properties, so a theme switch repaints by itself; the event only needs to refresh derived state.
@@ -596,8 +617,8 @@ function mount(root: HTMLElement): Cleanup {
   const syncTop = () => { root.style.setProperty('--mv-top', `${stage0.offsetTop}px`); };
   syncTop();
   relayout();
-  updateMinK();
-  fit(true);
+  home(true);
+  if (isMobile()) setMode(true); // on a phone the whole diagram is too small to read: open with the list
   applyCam();
   renderDrawer();
   // The display face loads after the first frame; if it changes the thesis box, re-run the (cached, deterministic) layout once.
@@ -605,7 +626,7 @@ function mount(root: HTMLElement): Cleanup {
   const hudH0 = thesis?.offsetHeight ?? 0;
   void document.fonts?.ready.then(() => {
     if (!alive || !thesis || isMobile()) return;
-    if (Math.abs(thesis.offsetHeight - hudH0) > 8 && !userMoved && springs.size === 0) { relayout(); updateMinK(); fit(true); }
+    if (Math.abs(thesis.offsetHeight - hudH0) > 8 && !userMoved && springs.size === 0) { relayout(); home(true); }
   });
 
   return () => {

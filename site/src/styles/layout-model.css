@@ -81,7 +81,7 @@ html[data-layout='model'] {
 html[data-layout='model'] body { background-image: radial-gradient(circle, var(--mv-dot) 1px, transparent 1.4px); background-size: 28px 28px; }
 html[data-layout='model'] h1, html[data-layout='model'] h2, html[data-layout='model'] h3, html[data-layout='model'] .brand, html[data-layout='model'] .case__title { text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.98; }
 html[data-layout='model'] .btn, html[data-layout='model'] .chip, html[data-layout='model'] .status, html[data-layout='model'] .layout-switch, html[data-layout='model'] .layout-switch button, html[data-layout='model'] .nav a { border-radius: 2px; }
-html[data-layout='model'] .site-header, html[data-layout='model'] .layout-bar { border-bottom-color: var(--line-strong); }
+html[data-layout='model'] .site-header { border-bottom-color: var(--line-strong); }
 html[data-layout='model'] .site-footer { margin-top: 0; background: var(--bg-sunken); }
 html[data-layout='model'] .case { border-left: 1px solid var(--line-strong); }
 html[data-layout='model'] .case__facts dd, html[data-layout='model'] .case__chapter h3 { text-transform: uppercase; letter-spacing: 0.03em; }
@@ -101,7 +101,7 @@ html[data-layout='model'] .mv__flow::before { content: 'filter in flight'; displ
 
 /* toolbar */
 html[data-layout='model'] .mv__bar { flex: none; display: flex; align-items: center; gap: var(--s-3) var(--s-4); flex-wrap: wrap; padding: 0.55rem var(--gutter); border-block: 1px solid var(--line-strong); background: var(--bg-sunken); position: relative; z-index: 5; }
-html[data-layout='model'] .mv__search { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--line-strong); background: var(--bg); flex: 0 1 22rem; min-width: 0; }
+html[data-layout='model'] .mv__search { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--line-strong); background: var(--bg); flex: 0 1 16rem; min-width: 0; }
 html[data-layout='model'] .mv__search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 html[data-layout='model'] .mv__search-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html[data-layout='model'] .mv__search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--fg); font: 0.82rem var(--font-mono); height: 2.4rem; }
@@ -198,7 +198,7 @@ html[data-layout='model'] .mc__row[data-hit] { background: var(--accent-soft); b
 html[data-layout='model'] .mc[data-dragging] { cursor: grabbing; z-index: 8; box-shadow: 0 22px 34px -12px var(--mv-shadow), 0 0 0 1px var(--accent-line); }
 
 /* minimap */
-html[data-layout='model'] .mv__mini { position: absolute; right: 14px; bottom: 14px; width: 176px; height: 112px; z-index: 4; background: var(--bg-overlay); border: 1px solid var(--mv-edge-strong); cursor: crosshair; touch-action: none; }
+html[data-layout='model'] .mv__mini { position: absolute; left: 14px; bottom: 14px; width: 176px; height: 112px; z-index: 4; background: var(--bg-overlay); border: 1px solid var(--mv-edge-strong); cursor: crosshair; touch-action: none; }
 html[data-layout='model'] .mini__svg { display: block; max-width: none; }
 html[data-layout='model'] .mini__r { fill: var(--mv-edge); opacity: 0.55; }
 html[data-layout='model'] .mini__r--dim { opacity: 0.3; }
@@ -288,7 +288,7 @@ html[data-layout='model'] .mv__persona { gap: 0.6rem; }
 
 /* ---- compact thesis over the canvas (desktop diagram): the diagram needs the room ---- */
 @media (min-width: 760px) {
-  html[data-layout='model'].js .mv[data-mode='diagram'] .mv__thesis { top: calc(var(--mv-top, 6rem) + 14px); width: 330px; }
+  html[data-layout='model'].js .mv[data-mode='diagram'] .mv__thesis { top: calc(var(--mv-top, 6rem) + 14px); left: 14px; width: 342px; padding: 6px; background: color-mix(in srgb, var(--bg) 92%, transparent); }
   html[data-layout='model'].js .mv[data-mode='diagram'] .mv__eyebrow { display: none; }
   html[data-layout='model'].js .mv[data-mode='diagram'] .mv__title { font-size: clamp(1.5rem, 1.2rem + 0.7vw, 1.9rem); margin: 0 0 var(--s-2); }
   html[data-layout='model'].js .mv[data-mode='diagram'] .mv__lede { font-size: 0.84rem; line-height: 1.45; margin: 0 0 var(--s-2); -webkit-line-clamp: 2; }
@@ -296,3 +296,5 @@ html[data-layout='model'] .mv__persona { gap: 0.6rem; }
 
 html[data-layout='model'] .mv__btn { white-space: nowrap; }
 @media (max-width: 759.98px) { html[data-layout='model'] .mv__btn { padding: 0 0.4rem; } }
+/* on a narrow canvas the minimap would cover a table */
+@media (max-width: 1180px) { html[data-layout='model'] .mv__mini { display: none; } }

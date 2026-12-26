@@ -1,5 +1,5 @@
 ---
-// Layout 1, "Index": a thesis, a ticker of real numbers, then every project as one giant typographic row.
+// Layout 1, "Index": a thesis, a few real numbers, then every project as one giant typographic row.
 // Rows are real links (they work without JS). scripts/stage-index.ts adds filtering, the hover preview and the entrance.
 import type { ExplorerData } from '../../lib/explorer';
 import { withBase } from '../../lib/url';
@@ -12,19 +12,13 @@ const projects = [...data.projects].sort((a, b) => a.order - b.order || a.title.
 const kindLabel = { report: 'Report', paginated: 'Paginated', pipeline: 'Pipeline' } as const;
 const groupLabel = { portfolio: 'Portfolio', enterprise: 'Enterprise' } as const;
 const groups = (['portfolio', 'enterprise'] as const).filter((g) => projects.some((p) => p.group === g));
-const tags = data.tags.filter((t) => projects.some((p) => p.tags.includes(t.key)));
-const { measures, tables } = data.totals;
+const tags = data.tags.filter((t) => projects.some((p) => p.tags.includes(t.key))).sort((a, b) => b.count - a.count);
+const TOP_TAGS = 6; // the rest wait behind the More button, so the projects start on the first screen
+const { measures } = data.totals;
 const live = projects.filter((p) => p.live).length;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // Real numbers only; anything that is zero is left out.
-const facts: string[] = [
-  projects.length ? plural(projects.length, 'project') : '',
-  measures ? `${measures} DAX measures` : '',
-  tables ? `${tables} tables modelled` : '',
-  live ? `${live} live in the Live Lab` : '',
-  ...[...tags].sort((a, b) => b.count - a.count).slice(0, 9).map((t) => `${t.label} x${t.count}`),
-].filter(Boolean);
 const stats = [
   projects.length ? { n: projects.length, l: projects.length === 1 ? 'project' : 'projects' } : null,
   measures ? { n: measures, l: 'DAX measures' } : null,
@@ -66,18 +60,6 @@ const contacts = [
     </div>
   </header>
 
-  {facts.length > 0 && (
-    <div class="ix-ticker" data-ix-ticker>
-      <div class="ix-ticker__view">
-        <div class="ix-ticker__belt">
-          <ul class="ix-ticker__track" aria-label="Portfolio in numbers">{facts.map((f) => <li>{f}</li>)}</ul>
-          <ul class="ix-ticker__track ix-ticker__dup" aria-hidden="true">{facts.map((f) => <li>{f}</li>)}</ul>
-        </div>
-      </div>
-      <button class="ix-ticker__btn" type="button" data-ix-pause aria-pressed="false">Pause</button>
-    </div>
-  )}
-
   <section class="ix-index" id="ix-index" aria-labelledby="ix-index-h">
     <div class="ix-wrap">
       <div class="ix-head">
@@ -95,7 +77,8 @@ const contacts = [
           {tags.length > 0 && (
             <div class="ix-filter" role="group" aria-label="Filter by tag">
               <button class="ix-chip" type="button" data-ix-tag="all" aria-pressed="true">Any tag</button>
-              {tags.map((t) => <button class="ix-chip" type="button" data-ix-tag={t.key} aria-pressed="false">{t.label} <small>{projects.filter((p) => p.tags.includes(t.key)).length}</small></button>)}
+              {tags.map((t, i) => <button class="ix-chip" type="button" data-ix-tag={t.key} data-ix-extra={i >= TOP_TAGS ? '' : undefined} aria-pressed="false">{t.label} <small>{projects.filter((p) => p.tags.includes(t.key)).length}</small></button>)}
+              {tags.length > TOP_TAGS && <button class="ix-chip ix-chip--more" type="button" data-ix-more aria-expanded="false">{tags.length - TOP_TAGS} more</button>}
             </div>
           )}
         </div>

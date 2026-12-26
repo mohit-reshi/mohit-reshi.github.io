@@ -84,7 +84,7 @@ test('model: the wheel scrolls the page past the diagram, Ctrl and wheel zooms i
 
 test('model on a phone: a vertical swipe on the diagram scrolls the page', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 700 }, hasTouch: true, isMobile: true }); const page = await ctx.newPage(); await skipIntro(page);
-  await page.goto('/?layout=model'); await ready(page); await page.waitForTimeout(700);
+  await page.goto('/?layout=model'); await ready(page); await page.getByRole('button', { name: 'Diagram view' }).click(); await page.waitForTimeout(700);
   const cdp = await ctx.newCDPSession(page); const b = (await page.locator('[data-mv-viewport]').boundingBox())!;
   const x = Math.round(b.x + b.width / 2), from = 640; expect(from).toBeGreaterThan(b.y);
   const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', ty = 0) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: ty }] });

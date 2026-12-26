@@ -8,7 +8,7 @@ const visibleRows = (p: Page) => p.locator('[data-ix-list] li:not([hidden]) [dat
 
 test.beforeEach(async ({ page }) => { await skipIntro(page); });
 
-test('top switcher: layout 1 shows the Index stage and hides classic', async ({ page }) => {
+test('footer switcher: Index shows the Index stage and hides classic', async ({ page }) => {
   await page.goto('/');
   await expect(stage(page)).toBeHidden();
   await page.locator('[data-layout-set="index"]').click();
@@ -53,6 +53,21 @@ test('filter chips filter rows, announce the count and keep order', async ({ pag
   await tag.click();
   await expect(page.locator('[data-ix-tag="all"]')).toHaveAttribute('aria-pressed', 'true');
   expect(await visibleRows(page).count()).toBe(total);
+});
+
+test('first screen: a project is visible without scrolling, and only the top tags show until More is pressed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?layout=index');
+  expect((await rows(page).first().boundingBox())!.y).toBeLessThan(800);
+  const tags = page.locator('[data-ix-tag]:not([data-ix-tag="all"])'); const total = await tags.count();
+  const more = page.locator('[data-ix-more]');
+  if (total <= 6) { await expect(more).toHaveCount(0); return; }
+  await expect(tags.filter({ visible: true })).toHaveCount(6);
+  await more.click();
+  await expect(more).toHaveAttribute('aria-expanded', 'true');
+  await expect(tags.filter({ visible: true })).toHaveCount(total);
+  await tags.last().click(); await more.click(); // a chosen tag stays visible when the list closes
+  await expect(tags.filter({ visible: true })).toHaveCount(7);
 });
 
 test('row click opens the case panel, Esc closes it and returns focus', async ({ page }) => {
@@ -107,13 +122,12 @@ test('hover shows the floating preview and dims the other rows', async ({ page }
   await expect(page.locator('.ix-preview[data-on]')).toHaveCount(0);
 });
 
-test('reduced motion: the preview still shows (snapped, not eased) and the ticker does not animate', async ({ browser }) => {
+test('reduced motion: the preview still shows (snapped, not eased)', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage(); await skipIntro(page);
   await page.goto('/?layout=index');
   await rows(page).first().hover();
   await expect(page.locator('.ix-preview')).toHaveCount(1);
-  expect(await page.locator('.ix-ticker__belt').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
   await ctx.close();
 });
 
@@ -124,7 +138,7 @@ test('mobile 390px: no horizontal overflow, 44px targets, tap opens the case pan
   await page.goto('/?layout=index');
   await expect(stage(page)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-  const small = await page.locator('.ix-chip, .ix-row').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 43.5).length);
+  const small = await page.locator('.ix-chip, .ix-row').filter({ visible: true }).evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 43.5).length);
   expect(small).toBe(0);
   await expect(page.locator('.ix-thumb').first()).toBeVisible();
   await rows(page).first().tap();

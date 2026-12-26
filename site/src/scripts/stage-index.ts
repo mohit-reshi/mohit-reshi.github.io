@@ -50,6 +50,13 @@ function activate(root: HTMLElement): Cleanup {
   };
   groupBtns.forEach((b) => off.push(on(b, 'click', () => { group = b.dataset.ixGroup!; apply(true); })));
   tagBtns.forEach((b) => off.push(on(b, 'click', () => { tag = tag === b.dataset.ixTag ? 'all' : b.dataset.ixTag!; apply(true); })));
+  // six tags show first; More reveals the rest, and a chosen tag always stays visible
+  const more = $<HTMLButtonElement>('[data-ix-more]', root);
+  if (more) {
+    const closed = more.textContent;
+    const setOpen = (open: boolean) => { more.setAttribute('aria-expanded', String(open)); more.textContent = open ? 'Fewer' : closed; more.parentElement?.toggleAttribute('data-open', open); };
+    off.push(on(more, 'click', () => setOpen(more.getAttribute('aria-expanded') !== 'true')), () => setOpen(false));
+  }
   const reset = $('[data-ix-reset]', root);
   if (reset) off.push(on(reset, 'click', () => { group = 'all'; tag = 'all'; apply(true); ($('[data-ix-group="all"]', root) ?? $('[data-ix-tag="all"]', root))?.focus(); }));
   apply(false);
@@ -158,12 +165,6 @@ function activate(root: HTMLElement): Cleanup {
   mqs.forEach((m) => off.push(on(m, 'change', syncPreview)));
   syncPreview();
   off.push(teardownPreview);
-
-  /* ---------- ticker pause control ---------- */
-  const pause = $<HTMLButtonElement>('[data-ix-pause]', root);
-  const ticker = $('[data-ix-ticker]', root);
-  if (pause && ticker) off.push(on(pause, 'click', () => { const p = pause.getAttribute('aria-pressed') !== 'true'; pause.setAttribute('aria-pressed', String(p)); pause.textContent = p ? 'Play' : 'Pause'; ticker.toggleAttribute('data-paused', p); }));
-  off.push(() => { ticker?.removeAttribute('data-paused'); if (pause) { pause.setAttribute('aria-pressed', 'false'); pause.textContent = 'Pause'; } });
 
   /* ---------- entrance: the only animation on load. Resting state is the visible page (backwards fill only) ---------- */
   function restage(els: HTMLElement[]) {

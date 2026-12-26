@@ -2,10 +2,12 @@
 import { siteConfig } from '../config';
 import { footerLines } from '../lib/microcopy';
 import { withBase } from '../lib/url';
+import LayoutSwitcher from './LayoutSwitcher.astro';
 const line = footerLines[Astro.url.pathname.length % footerLines.length];
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <LayoutSwitcher />
   <div class="container site-footer__row">
     <p class="wit">{line}</p>
     <ul aria-label="Contact links">
