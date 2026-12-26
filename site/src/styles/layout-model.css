@@ -123,7 +123,7 @@ html:not(.js)[data-layout='model'] .mv__bar, html:not(.js)[data-layout='model'] 
 
 /* canvas */
 html[data-layout='model'] .mv__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-html[data-layout='model'] .mv__viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background-color: var(--bg);
+html[data-layout='model'] .mv__viewport { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; background-color: var(--bg);
   background-image: radial-gradient(circle, var(--mv-dot) 1px, transparent 1.4px), linear-gradient(var(--mv-grid) 1px, transparent 1px), linear-gradient(90deg, var(--mv-grid) 1px, transparent 1px);
   background-size: var(--gs, 32px) var(--gs, 32px), calc(var(--gs, 32px) * 4) calc(var(--gs, 32px) * 4), calc(var(--gs, 32px) * 4) calc(var(--gs, 32px) * 4);
   background-position: var(--gx, 0) var(--gy, 0), var(--gx4, 0) var(--gy4, 0), var(--gx4, 0) var(--gy4, 0); }

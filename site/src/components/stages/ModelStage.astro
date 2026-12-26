@@ -48,7 +48,7 @@ const lede = siteConfig.bio[0];
         {personas.map((n) => <button type="button" class="mv__btn" data-persona={n.toLowerCase()} aria-pressed="false">{n}</button>)}
       </div>
     )}
-    <p class="mv__hint" id="mv-hint">Hover a table to see the filter flow. Drag tables, then Tidy up. Scroll to zoom.</p>
+    <p class="mv__hint" id="mv-hint">Hover a table to see the filter flow. Drag tables, then Tidy up. Ctrl + scroll to zoom.</p>
     <div class="mv__tools" role="group" aria-label="View controls">
       <button type="button" class="mv__btn mv__btn--sq" data-mv-zoom-out aria-label="Zoom out"><span aria-hidden="true">−</span></button>
       <button type="button" class="mv__btn mv__btn--sq" data-mv-zoom-in aria-label="Zoom in"><span aria-hidden="true">+</span></button>
@@ -59,7 +59,7 @@ const lede = siteConfig.bio[0];
   </div>
 
   <div class="mv__stage" data-mv-stage>
-    <div class="mv__viewport" data-mv-viewport data-lenis-prevent role="region" tabindex="0" aria-label="Model diagram. Arrow keys pan, plus and minus zoom, zero fits everything, slash searches fields." aria-describedby="mv-hint">
+    <div class="mv__viewport" data-mv-viewport role="region" tabindex="0" aria-label="Model diagram. Arrow keys pan, plus and minus zoom, zero fits everything, slash searches fields." aria-describedby="mv-hint">
       <div class="mv__world" data-mv-world></div>
     </div>
     <div class="mv__mini" data-mv-mini aria-hidden="true"></div>

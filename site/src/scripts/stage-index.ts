@@ -60,7 +60,7 @@ function activate(root: HTMLElement): Cleanup {
     const cur = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-ix-row]'); if (!cur) return;
     const v = visibleRows(); const i = v.indexOf(cur);
     const to = e.key === 'ArrowDown' ? v[i + 1] : e.key === 'ArrowUp' ? v[i - 1] : e.key === 'Home' ? v[0] : e.key === 'End' ? v[v.length - 1] : null;
-    if (to) { e.preventDefault(); to.focus(); } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+    if (to && to !== cur) { e.preventDefault(); to.focus(); } // past either end the key scrolls the page as usual
   }));
 
   /* ---------- selected row follows the case panel ---------- */

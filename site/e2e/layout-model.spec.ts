@@ -185,12 +185,12 @@ test.describe('Model layout', () => {
     await expect(page.locator('[data-mv-search]')).toBeFocused();
   });
 
-  test('wheel zooms, drag pans, buttons zoom and fit, minimap shows the view', async ({ page }) => {
+  test('Ctrl and wheel zooms, drag pans, buttons zoom and fit, minimap shows the view', async ({ page }) => {
     await page.goto(MODEL); await ready(page);
     const vp = await box(page, '[data-mv-viewport]');
     const z0 = Number(await stage(page).getAttribute('data-zoom'));
     await page.mouse.move(vp.x + vp.width / 2, vp.y + vp.height / 2);
-    await page.mouse.wheel(0, -400);
+    await page.keyboard.down('Control'); await page.mouse.wheel(0, -400); await page.keyboard.up('Control');
     await expect.poll(async () => Number(await stage(page).getAttribute('data-zoom'))).toBeGreaterThan(z0);
     const t = await page.locator('.mv__world').evaluate((e) => (e as HTMLElement).style.transform);
     // start the drag on empty canvas: scan a few points until one is not a table, a control or the minimap

@@ -400,12 +400,15 @@ function mount(root: HTMLElement): Cleanup {
   }, { capture: true }));
   off.push(on(viewport, 'dragstart', (e) => e.preventDefault()));
 
+  // A plain wheel scrolls the page, so the diagram is never a trap. Ctrl or Cmd with the wheel (and a trackpad pinch) zooms.
   off.push(on(viewport, 'wheel', (e: WheelEvent) => {
+    if (!e.ctrlKey && !e.metaKey) return;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
-    const f = Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0016));
+    const f = Math.exp(-e.deltaY * unit * (Math.abs(e.deltaY) < 50 ? 0.011 : 0.0016));
     const k2 = clamp(cam.k * f, minK, MAX_K);
-    if (Math.abs(k2 - cam.k) < 1e-6) return; // at a zoom limit: let the page scroll
-    e.preventDefault();
+    e.stopPropagation(); // Lenis listens on window
+    e.preventDefault(); // also at a zoom limit, or the browser would zoom the whole page
+    if (Math.abs(k2 - cam.k) < 1e-6) return;
     const r = viewport.getBoundingClientRect();
     const z = zoomAt(e.clientX - r.left, e.clientY - r.top, k2);
     cam.x = z.x; cam.y = z.y; cam.k = z.k; goal = null; userMoved = true; applyCam();

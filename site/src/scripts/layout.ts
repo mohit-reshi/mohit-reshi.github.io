@@ -1,3 +1,4 @@
+import { jumpToTop } from './motion';
 import { $$, on, type Cleanup, type Init } from './util';
 
 export type Layout = 'classic' | 'index' | 'model';
@@ -14,6 +15,7 @@ export function setLayout(next: Layout) {
   try { localStorage.setItem('layout', next); } catch { /* private mode */ }
   try { const u = new URL(location.href); if (next === 'classic') u.searchParams.delete('layout'); else u.searchParams.set('layout', next); history.replaceState(history.state, '', u); } catch { /* ignore */ }
   window.dispatchEvent(new CustomEvent('layoutchange', { detail: next }));
+  jumpToTop();
 }
 
 /** Run cb now and whenever the layout changes. Returns the remover. */
