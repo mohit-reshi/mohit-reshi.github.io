@@ -5,6 +5,10 @@ kind: report
 group: portfolio
 client_label: null
 summary: "Financial statement suite: P&L, balance sheet, cash flow, aged receivables and budget, with template tables, incremental refresh and territory RLS."
+brief:
+  problem: "Finance teams rebuild the same statements in spreadsheets, each with its own line order and hand-typed subtotals."
+  built: "A seven-page suite with P&L, balance sheet, cash flow, receivables and budget pages, laid out from template tables."
+  result: "Statement layouts change by editing a table, not by rebuilding visuals, and each territory sees only its own region."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Power BI, Microsoft Fabric, DAX]

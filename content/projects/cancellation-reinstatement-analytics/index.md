@@ -5,6 +5,10 @@ kind: report
 group: portfolio
 client_label: "a real-world group insurance problem, rebuilt on synthetic data"
 summary: "Cancellation and reinstatement analytics with date-basis toggles, inactive relationships, dynamic alt text and broker row-level security."
+brief:
+  problem: "A cancellation can be counted by the date it was recorded or the date cover ended. Mixing the two misleads readers."
+  built: "A DirectLake report with five visible pages, and toggles that switch the date basis, count mode and metric."
+  result: "One model answers both date questions, and each broker sees only their own cases."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, DirectLake, DAX]

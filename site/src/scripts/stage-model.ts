@@ -62,7 +62,7 @@ function mount(root: HTMLElement): Cleanup {
     const related = edges.filter((e) => e.from === n.id || e.to === n.id).map((e) => byId.get(e.from === n.id ? e.to : e.from)!.title);
     const label = n.type === 'fact' ? `${n.title}. Fact table, ${n.meta}. Filtered by ${related.length} dimensions.`
       : n.type === 'dim' ? `${n.title}. Dimension table, ${n.meta}. Filters ${related.length} reports.`
-      : n.type === 'sec' ? 'Live Lab. Security table with persona rows. Use the Persona buttons in the toolbar to apply a row-level security filter to the reports.'
+      : n.type === 'sec' ? 'Live Lab. Security table with persona rows. Its persona buttons apply a row-level security filter to the reports.'
       : `${n.title}. Disconnected table.`;
     a.setAttribute('aria-label', label);
     const head = h('header', 'mc__head'); head.style.height = `${n.head}px`;
@@ -75,17 +75,18 @@ function mount(root: HTMLElement): Cleanup {
       title.append(l);
     } else { title.textContent = n.title; title.title = n.title; }
     head.append(top, title);
-    const ul = h('ul', 'mc__rows');
+    const sec = n.type === 'sec';
+    const ul = h(sec ? 'div' : 'ul', 'mc__rows');
+    if (sec) { ul.setAttribute('role', 'group'); ul.setAttribute('aria-label', 'Persona, a row-level security demo'); }
     const els: HTMLElement[] = [];
     for (const r of n.rows) {
-      const li = h('li', 'mc__row');
+      const li = h(sec ? 'div' : 'li', 'mc__row');
       li.dataset.q = `${r.k} ${r.v}`.toLowerCase();
       if (r.fk && n.project) li.dataset.q += ' ' + n.project.tags.filter((t) => data.tags.find((x) => x.key === t)?.group === r.fk).map((t) => `${t} ${tagLabel(t)}`).join(' ').toLowerCase();
       if (r.persona) {
-        // pointer shortcut only: the accessible persona buttons live in the toolbar (and the mobile drawer), so these rows stay out of the tab order
-        const b = h('div', 'mc__persona'); b.dataset.persona = r.persona;
+        const b = h('button', 'mc__persona'); b.type = 'button'; b.dataset.persona = r.persona; b.setAttribute('aria-pressed', 'false');
         b.append(h('span', 'mc__k mono', r.k), h('span', 'mc__pv mono', 'off'));
-        li.append(b); li.classList.add('mc__row--persona'); li.setAttribute('aria-hidden', 'true');
+        li.append(b); li.classList.add('mc__row--persona');
       } else if (r.href) {
         const l = h('a', 'mc__rowlink'); l.href = r.href; l.draggable = false; l.tabIndex = -1; // pointer shortcut: Enter on the card activates its title link, the list view has every link if (r.external) { l.target = '_blank'; l.rel = 'noopener noreferrer'; }
         l.append(h('span', 'mc__k mono', r.k), h('span', 'mc__v mono', r.v)); li.append(l);
@@ -512,7 +513,7 @@ function mount(root: HTMLElement): Cleanup {
     for (const e of edges) if (e.kind === 'sec') edgeEls.get(e.id)!.g.classList.toggle('is-filter', filtering);
     for (const b of personaBtns) {
       const on = b.dataset.persona === p;
-      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(on)); else b.toggleAttribute('data-on', on);
+      b.setAttribute('aria-pressed', String(on)); b.toggleAttribute('data-on', on);
       const v = b.querySelector('.mc__pv, .dr__pv'); if (v) v.textContent = on ? (filtering ? 'filter on' : 'no filter') : 'off';
     }
     const total = nodes.filter((n) => n.type === 'fact').length;
@@ -524,9 +525,13 @@ function mount(root: HTMLElement): Cleanup {
   }
   const onPersona = (e: Event) => { const b = (e.target as Element).closest<HTMLElement>('[data-persona]'); if (!b) return; setPersona(persona === b.dataset.persona ? null : b.dataset.persona!); };
   off.push(on(world, 'click', onPersona));
-  const barPersona = $('[data-mv-persona]', root);
-  if (barPersona) off.push(on(barPersona, 'click', onPersona));
-  const collectPersona = () => { personaBtns.length = 0; personaBtns.push(...$$('.mc__persona', world), ...$$('[data-persona]', barPersona ?? world).filter((x) => x.tagName === 'BUTTON'), ...(drawer ? $$('.dr__pbtn', drawer) : [])); };
+  // the security table sits outside the opening view: bring it on screen together with the reports it filters
+  btn('[data-mv-lab]', () => {
+    const lab = byId.get('s:live-lab'); if (!lab) return;
+    frame(bounds([lab, ...nodes.filter((n) => n.type === 'fact')]), 1, 24);
+    $<HTMLElement>('.mc__persona', cards.get(lab.id)!)?.focus({ preventScroll: true });
+  });
+  const collectPersona = () => { personaBtns.length = 0; personaBtns.push(...$$('.mc__persona', world), ...(drawer ? $$('.dr__pbtn', drawer) : [])); };
   collectPersona();
 
   /* ---------------------------------------------------------------- mobile drawer */
@@ -638,7 +643,6 @@ function mount(root: HTMLElement): Cleanup {
     viewport.removeAttribute('style'); viewport.classList.remove('is-panning'); root.style.removeProperty('--mv-top');
     miniHost?.replaceChildren(); drawer?.replaceChildren(); if (drawer) drawer.hidden = true;
     if (flowHud) { flowHud.hidden = true; flowHud.textContent = ''; }
-    $$('[data-mv-persona] button', root).forEach((b) => b.setAttribute('aria-pressed', 'false'));
     if (search) search.value = ''; if (count) count.textContent = '';
     root.removeAttribute('data-ready'); root.removeAttribute('data-zoom'); root.dataset.mode = 'diagram';
     if (lt) { lt.setAttribute('aria-pressed', 'false'); lt.textContent = 'List view'; }

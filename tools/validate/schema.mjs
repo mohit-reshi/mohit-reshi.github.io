@@ -26,6 +26,8 @@ export function projectSchema(z, tagKeys) {
     group: z.enum(GROUPS),
     client_label: z.string().nullable().default(null),
     summary: z.string().min(1).max(160, 'summary must be 160 characters or fewer'),
+    // the 30-second summary at the top of a case study
+    brief: z.object({ problem: z.string().min(1).max(160), built: z.string().min(1).max(160), result: z.string().min(1).max(160) }).strict().optional(),
     role: z.string().default(''),
     year: z.number().int().min(2000).max(2100),
     tools: z.array(z.string()).default([]),

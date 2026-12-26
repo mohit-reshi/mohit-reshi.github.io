@@ -5,6 +5,10 @@ kind: report
 group: enterprise
 client_label: "Group insurance portal analytics"
 summary: "Member portal claim history: the member's own claims by status and amount. RLS-scoped to the member."
+brief:
+  problem: "Claim statuses are written for examiners, so members call the service centre to ask what happened."
+  built: "An embedded claim history page that shows status and amount in plain language."
+  result: "Members see only their own claims, from the same model that serves employers and producers."
 role: "Power BI developer"
 year: 2026
 tools: [Power BI, DAX, Embedded analytics]

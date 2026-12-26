@@ -17,6 +17,7 @@ Edit `content/projects/<slug>/index.md`. Fields (SPEC 6.1):
 |---|---|
 | `slug` | equals the folder name, kebab-case |
 | `title`, `summary` | summary 160 characters or fewer |
+| `brief` | optional `{ problem, built, result }`, one or two short sentences each (160 characters or fewer). Shown as "In 30 seconds" at the top of the case study |
 | `kind` | `report`, `paginated`, `app`, `pipeline` |
 | `group` | `portfolio`, `enterprise`, `app` |
 | `client_label` | generic label only (for example "a real-world group insurance problem"), or `null`. Never a client name |

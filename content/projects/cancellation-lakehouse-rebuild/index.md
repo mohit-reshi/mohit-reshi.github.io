@@ -5,6 +5,10 @@ kind: pipeline
 group: portfolio
 client_label: "a real-world group insurance problem, rebuilt on synthetic data"
 summary: "Seeded synthetic bronze with 12 planted defect classes, cleaned by Dataflow Gen2 into silver and gold Delta tables, reconciled and tuned for DirectLake."
+brief:
+  problem: "Policy history arrives with replayed batches, late records and codes that change meaning, so cancellation counts are hard to trust."
+  built: "A Fabric pipeline that plants 12 types of defect in synthetic data, cleans them through silver and gold, and feeds a DirectLake model."
+  result: "Every planted defect type has a recorded fix, and every row removed is accounted for by a stated rule."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, PySpark, Dataflow Gen2, Delta Lake, Power Query M]

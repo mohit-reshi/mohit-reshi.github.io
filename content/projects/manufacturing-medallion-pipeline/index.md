@@ -5,6 +5,10 @@ kind: pipeline
 group: portfolio
 client_label: null
 summary: "PySpark medallion pipeline in Fabric: seeded synthetic data, bronze to gold Delta tables, three validation gates and one chained pipeline."
+brief:
+  problem: "Raw sales extracts carry duplicate lines, numbers stored as text and renamed customers, so reports on them are slow and hard to trust."
+  built: "Seven notebooks and one pipeline that turn synthetic extracts into bronze, silver and gold tables, with a check after each layer."
+  result: "Four small gold tables feed a DirectLake model, and their totals reconcile to silver within a stated tolerance."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, PySpark, Delta Lake, Fabric Data Pipelines]

@@ -5,6 +5,10 @@ kind: report
 group: enterprise
 client_label: "Group insurance portal analytics"
 summary: "Producer portal book of business: policies, premium and status for the producer's own clients. RLS-scoped to the producer."
+brief:
+  problem: "Brokers and agents often work from exported spreadsheets that are already out of date when opened."
+  built: "An embedded page with policies, premium and status for the producer's own clients."
+  result: "Each producer sees only their own book of business, from the same model as the other portals."
 role: "Power BI developer"
 year: 2026
 tools: [Power BI, DAX, Embedded analytics]

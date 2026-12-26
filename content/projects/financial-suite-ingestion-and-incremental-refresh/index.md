@@ -5,6 +5,10 @@ kind: pipeline
 group: portfolio
 client_label: null
 summary: "Fabric pipeline from source copies to bronze, silver and a Warehouse gold: change feed, MERGE upserts, watermarks, run log and incremental model refresh."
+brief:
+  problem: "Reloading years of history every night is slow, but loading only new rows misses corrections to old ones."
+  built: "A Fabric pipeline with a change feed, MERGE upserts, watermarks, a run log and a targeted model refresh."
+  result: "Each daily run loads only changed rows, a rerun cannot duplicate them, and late corrections still reach the report."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, PySpark, T-SQL, Dataflow Gen2, Fabric Data Pipelines, Semantic Link]

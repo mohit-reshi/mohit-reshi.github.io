@@ -111,8 +111,12 @@ test.describe('Model layout', () => {
 
   test('hover and keyboard focus light up the tables a filter flows to', async ({ page }) => {
     await page.goto(MODEL); await ready(page);
+    const lineOpacity = (sel: string) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).opacity));
+    expect(await lineOpacity('.mv-edge')).toBe(0); // no lines until a table is chosen
     const rls = page.locator('.mc[data-node="d:rls"]');
     await rls.hover();
+    await expect.poll(() => lineOpacity('.mv-edge.is-lit')).toBe(1);
+    expect(await lineOpacity('.mv-edge:not(.is-lit)')).toBe(0);
     await expect(page.locator('.mv__world')).toHaveAttribute('data-active', '1');
     await expect(rls).toHaveAttribute('data-flow', 'self');
     expect(await page.locator('.mc[data-flow="down"]').count()).toBeGreaterThan(1);
@@ -366,6 +370,9 @@ test.describe('Model layout', () => {
     for (const name of ['Employer', 'Member', 'Producer', 'Admin']) await expect(live.locator('.mc__persona', { hasText: name })).toBeVisible();
     const group = page.getByRole('group', { name: /Persona/ });
     await expect(page.locator('.mc[data-persona-out]')).toHaveCount(0);
+    // the toolbar button brings the security table on screen, with the first persona focused
+    await page.getByRole('button', { name: 'Try a persona' }).click(); await page.waitForTimeout(900);
+    await expect(group.getByRole('button', { name: 'Employer' })).toBeFocused();
     await group.getByRole('button', { name: 'Employer' }).click();
     await expect(group.getByRole('button', { name: 'Employer' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.mv__world')).toHaveAttribute('data-persona', 'employer');
@@ -378,8 +385,6 @@ test.describe('Model layout', () => {
     await expect(page.locator('.mv__flow')).toContainText(`${portals.length} of ${d.projects.length}`);
     await expect(page.locator('[data-mv-live]')).toContainText('Employer role applied');
     await expect(page.locator('.mv-edge.is-filter').first()).toBeAttached();
-    // the card rows are a pointer shortcut for the same control (the Live Lab table sits outside the opening view)
-    await page.getByRole('button', { name: 'Fit', exact: true }).click(); await page.waitForTimeout(900);
     await live.locator('.mc__persona', { hasText: 'Admin' }).click();
     await expect(page.locator('.mc[data-persona-out]')).toHaveCount(0);
     await expect(group.getByRole('button', { name: 'Admin' })).toHaveAttribute('aria-pressed', 'true');

@@ -8,7 +8,8 @@ test.describe('navigation and shell', () => {
     await skipIntro(page);
     const errors = collectErrors(page);
     await page.goto('/');
-    await expect(page.locator('h1:visible')).toContainText('embedded analytics');
+    await expect(page.locator('h1:visible')).toContainText(/Power BI.*developer/);
+    await expect(page.locator('.hero__lede')).toContainText('embedded analytics');
     await expect(page.getByRole('link', { name: /See my work/ })).toBeVisible();
     for (const lm of ['banner', 'main', 'contentinfo', 'navigation']) await expect(page.getByRole(lm as any).first()).toBeVisible();
     await expect(page.locator('[data-clock]')).toHaveText(/India · \d\d:\d\d IST/);

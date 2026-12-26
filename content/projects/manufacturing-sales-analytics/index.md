@@ -5,6 +5,10 @@ kind: report
 group: portfolio
 client_label: null
 summary: "Manufacturing sales analytics on a medallion Lakehouse with a DirectLake model, 37 measures, bookmark navigation and Git version control."
+brief:
+  problem: "Orders, quotas and customer details sit in three places, and the totals do not agree."
+  built: "A seven-page DirectLake report with a rep drillthrough page, dynamic titles and one visual that switches between metrics."
+  result: "One page answers whether the business is ahead of last year and budget, with no refresh window."
 role: "Power BI & Fabric developer"
 year: 2026
 tools: [Microsoft Fabric, PySpark, DirectLake, DAX, Git]

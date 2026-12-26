@@ -7,7 +7,7 @@ import mediaManifest from '../generated/media-manifest.json';
 
 export interface ProjectData {
   slug: string; title: string; kind: 'report' | 'paginated' | 'app' | 'pipeline'; group: 'portfolio' | 'enterprise' | 'app';
-  client_label: string | null; summary: string; role: string; year: number; tools: string[]; tags: string[]; featured: boolean; order: number;
+  client_label: string | null; summary: string; brief?: { problem: string; built: string; result: string }; role: string; year: number; tools: string[]; tags: string[]; featured: boolean; order: number;
   draft: boolean; sample: boolean; status: 'live' | 'recorded-only';
   media: { cover: string; video?: string; poster?: string; before_after?: { before: string; after: string; caption: string } };
   links: { repo?: string; pbip?: string; live?: string; external?: string };

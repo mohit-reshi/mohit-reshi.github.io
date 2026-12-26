@@ -5,6 +5,10 @@ kind: report
 group: enterprise
 client_label: "Enterprise service governance"
 summary: "Executive overview of service reliability: availability, outages, incidents and tier-1 critical applications on one page."
+brief:
+  problem: "Availability, incidents and critical applications live in three tools with different definitions, so meetings argue about the figures."
+  built: "A one-page executive overview on a star schema that joins incidents, uptime and on-call data."
+  result: "Availability, response and critical-application risk sit on one page, and each viewer sees only their own service lines."
 role: "Power BI developer"
 year: 2026
 tools: [Power BI, DAX, Embedded analytics]

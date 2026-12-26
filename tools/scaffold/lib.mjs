@@ -24,6 +24,7 @@ export function projectMarkdown(o) {
   const lines = [
     '---', `slug: ${o.slug}`, `title: ${q(o.title)}`, `kind: ${o.kind}`, `group: ${o.group}`, 'client_label: null',
     'summary: "One sentence (160 characters max) that says what the project does and why it matters."',
+    '# brief: { problem: "", built: "", result: "" }  # shown as "In 30 seconds", 160 characters max each',
     `role: "Power BI developer"`, `year: ${o.year}`, 'tools: []', 'tags: []', 'featured: false', 'order: 100', 'draft: true', 'status: recorded-only',
     'media:', '  cover: media/cover.webp', '  # video: media/video.mp4', '  # poster: media/poster.webp', '  # before_after: { before: media/before.webp, after: media/after.webp, caption: "What changed" }',
     'links: {}', 'live_lab: { enabled: false, report_key: null }', 'featured_measures: []', 'model_doc: null',

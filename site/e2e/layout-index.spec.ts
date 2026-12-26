@@ -59,6 +59,9 @@ test('first screen: a project is visible without scrolling, and only the top tag
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?layout=index');
   expect((await rows(page).first().boundingBox())!.y).toBeLessThan(800);
+  // the stage shares its left edge with the header
+  const left = (sel: string) => page.locator(sel).first().evaluate((e) => Math.round(e.getBoundingClientRect().left));
+  expect(Math.abs((await left('.ix-h1')) - (await left('.brand')))).toBeLessThanOrEqual(1);
   const tags = page.locator('[data-ix-tag]:not([data-ix-tag="all"])'); const total = await tags.count();
   const more = page.locator('[data-ix-more]');
   if (total <= 6) { await expect(more).toHaveCount(0); return; }
@@ -196,3 +199,10 @@ for (const scheme of ['dark', 'light'] as const) {
     });
   }
 }
+
+test('the open-to-roles status shows once in every layout', async ({ page }) => {
+  for (const l of ['classic', 'index', 'model']) {
+    await page.goto(`/?layout=${l}`); await page.waitForTimeout(300);
+    await expect(page.locator('main, header').getByText('Open to roles', { exact: true }).filter({ visible: true }), l).toHaveCount(l === 'model' ? 2 : 1); // Model repeats it as data in the About table
+  }
+});

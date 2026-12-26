@@ -5,6 +5,10 @@ kind: report
 group: enterprise
 client_label: "Group insurance portal analytics"
 summary: "Employer portal view of claims by status and volume, with a denied-claims bookmark and a volume drill-down. RLS-scoped to the employer."
+brief:
+  problem: "Employers want to see where claims stand without phoning the carrier, and must never see another employer's data."
+  built: "An embedded claims status page with a denied-claims view and claim volume detail, on a model shared by three portals."
+  result: "Each employer sees only their own claims, and a new customer does not need a new dataset."
 role: "Power BI developer"
 year: 2026
 tools: [Power BI, DAX, Embedded analytics]

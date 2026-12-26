@@ -28,7 +28,6 @@ const lede = siteConfig.bio[0];
     <h1 id="mv-h" class="mv__title">{data.site.tagline}</h1>
     <p class="mv__lede">{lede}</p>
     <p class="mv__status">
-      {data.site.status && <span class="mv__pill" data-status-pill>{data.site.status}</span>}
       <span class="mono">{data.site.location}</span>
     </p>
     <p class="mv__flow" data-mv-flow aria-hidden="true" hidden></p>
@@ -42,13 +41,8 @@ const lede = siteConfig.bio[0];
       <kbd aria-hidden="true">/</kbd>
       <output class="mv__count mono" data-mv-count aria-live="polite"></output>
     </form>
-    {cfg.liveHref && (
-      <div class="mv__persona" role="group" aria-label="Persona, a row-level security demo" data-mv-persona>
-        <span class="mv__persona-l mono" aria-hidden="true">Persona</span>
-        {personas.map((n) => <button type="button" class="mv__btn" data-persona={n.toLowerCase()} aria-pressed="false">{n}</button>)}
-      </div>
-    )}
-    <p class="mv__hint" id="mv-hint">Drag to move around. Ctrl + scroll to zoom.</p>
+    {cfg.liveHref && portals > 0 && <button type="button" class="mv__btn" data-mv-lab>Try a persona</button>}
+    <p class="mv__hint" id="mv-hint">Point at a table to see its relationships. Drag to move, Ctrl + scroll to zoom.</p>
     <div class="mv__tools" role="group" aria-label="View controls">
       <button type="button" class="mv__btn mv__btn--sq" data-mv-zoom-out aria-label="Zoom out"><span aria-hidden="true">−</span></button>
       <button type="button" class="mv__btn mv__btn--sq" data-mv-zoom-in aria-label="Zoom in"><span aria-hidden="true">+</span></button>

@@ -129,3 +129,20 @@ test('index: arrow keys at the end of the list scroll on to the rest of the page
   for (let i = 0; i < 4; i++) { await page.keyboard.press('ArrowDown'); await page.waitForTimeout(80); }
   expect(await settle(page)).toBeGreaterThan(from);
 });
+
+test('phone: the header leaves on scroll down and returns on scroll up and on focus', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); const page = await ctx.newPage(); await skipIntro(page);
+  await page.goto('/'); await ready(page);
+  const bottom = () => page.evaluate(() => Math.round(document.querySelector('.site-header')!.getBoundingClientRect().bottom));
+  expect(await bottom()).toBeLessThanOrEqual(86);
+  await page.evaluate(() => window.scrollTo(0, 900)); await expect.poll(bottom).toBeLessThanOrEqual(0);
+  await page.evaluate(() => window.scrollTo(0, 800)); await expect.poll(bottom).toBeGreaterThan(70);
+  await page.evaluate(() => window.scrollTo(0, 1000)); await expect.poll(bottom).toBeLessThanOrEqual(0);
+  await page.locator('.nav a').first().focus(); await expect.poll(bottom).toBeGreaterThan(70);
+  await ctx.close();
+});
+
+test('desktop: the header stays put', async ({ page }) => {
+  await page.goto('/'); await ready(page); await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(500);
+  expect(await page.evaluate(() => document.querySelector('.site-header')!.getBoundingClientRect().top)).toBe(0);
+});

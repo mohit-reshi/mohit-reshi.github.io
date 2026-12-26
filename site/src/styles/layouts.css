@@ -6,7 +6,14 @@ html[data-layout='model'] [data-layout-view='model'] { display: block; }
 /* the classic hero's canvas must not render behind another layout */
 
 :root { --row-h: 4rem; --header-h: var(--row-h); }
-@media (max-width: 52rem) { :root { --row-h: 6.25rem; } }
+@media (max-width: 52rem) {
+  :root { --row-h: 5.25rem; }
+  /* scripts/headroom.ts: out of the way while reading down, back on the first scroll up */
+  .site-header { transition: transform var(--dur-2) var(--ease); }
+  html.header-away .site-header { transform: translateY(-100%); }
+  html.header-away .progress { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
 .site-header { display: flex; flex-direction: column; }
 .site-header__row { flex: 1 1 auto; height: auto; min-height: 0; }
 

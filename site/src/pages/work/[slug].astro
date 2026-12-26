@@ -47,6 +47,12 @@ if (app && d.ai_built) meta.push(['AI-built', 'Yes']);
       {d.sample && <p class="note" style="max-width:52ch;margin-bottom:var(--s-5)"><strong>Sample content.</strong> This page shows how a case study looks; it is not one of my real projects and is hidden from production builds.</p>}
       <h1>{d.title}</h1>
       <p class="cs-head__summary">{d.summary}</p>
+      {d.brief && (
+        <section class="cs-brief" aria-labelledby="brief-h">
+          <h2 id="brief-h">In 30 seconds</h2>
+          <dl>{[['Problem', d.brief.problem], ['What I built', d.brief.built], ['Result', d.brief.result]].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </section>
+      )}
       <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <TagChips tags={tagsOf(p)} />
       <div class="cs-links" style="margin-top:var(--s-5)">
